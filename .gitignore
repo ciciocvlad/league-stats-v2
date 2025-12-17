@@ -1,3 +1,6 @@
 .env
+bin/
+lib/
+include/
 __pycache__/
 utils/__pycache__/

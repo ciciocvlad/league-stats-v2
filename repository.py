@@ -25,12 +25,12 @@ class Repository:
 
     def list_game_ids(self):
         data = self.__read(self.summoner_file)
-        return data['data']
+        return data.get('data', [])
 
     def list_games_of_summoner(self):
-        games_ids = self.__read(self.summoner_file)
+        games_ids = self.list_game_ids()
         games = self.__read(self.games_file)
-        return list(map(lambda game_id: games[game_id], games))
+        return list(map(lambda game_id: games[game_id], games_ids))
 
     def get_game_by_id(self, game_id):
         data = self.__read(self.games_file)
@@ -47,7 +47,7 @@ class Repository:
         games = self.__read(self.summoner_file)
         data = games.get('data', [])
         if game_id not in data:
-            data.insert(0, game_id)
+            data.append(game_id)
             games['data'] = data
             self.__write(self.summoner_file, games)
 
