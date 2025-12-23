@@ -19,11 +19,29 @@ class Utils:
         return [seconds // 60, seconds % 60]
 
     @staticmethod
+    def get_hours(seconds):
+        return [seconds // 3600, seconds % 3600 // 60, seconds % 60]
+
+    @staticmethod
+    def get_days(seconds):
+        days = seconds // 86400
+        remain = seconds % 86400
+        hours = remain // 3600
+        minutes_and_seconds = remain % 3600
+        minutes = minutes_and_seconds // 60
+        seconds = minutes_and_seconds % 60
+        return [days, hours, minutes, seconds]
+
+    @staticmethod
     def print_time(time):
         def print_clock(time):
             return f'0{time}' if time < 10 else str(time)
-        [minutes, seconds] = time
-        return f'{print_clock(minutes)}:{print_clock(seconds)}'
+        if len(time) == 2:
+            [minutes, seconds] = time
+            return f'{print_clock(minutes)}:{print_clock(seconds)}'
+        else:
+            [hours, minutes, seconds] = time
+            return f'{print_clock(hours)}:{print_clock(minutes)}:{print_clock(seconds)}'
 
     @staticmethod
     def camel(snake):
