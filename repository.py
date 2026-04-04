@@ -27,6 +27,9 @@ class Repository:
         data = self.__read(self.summoner_file)
         return data.get('data', [])
 
+    def list_all_games(self):
+        return self.__read(self.games_file)
+
     def list_games_of_summoner(self):
         games_ids = self.list_game_ids()
         games = self.__read(self.games_file)
