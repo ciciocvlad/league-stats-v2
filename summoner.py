@@ -81,10 +81,11 @@ class Summoner:
                 'against': 'no games' if Utils.no_games(value['against']) else f'{Utils.get_winrates(value['against'])}%'
             } for key, value in data.items()}
 
-    def get_winrate_of(self, games):
+    def get_winrate(self):
+        games = self.repo.list_games_of_summoner()
         wins = loses = 0
         for game in games:
-            index = game['metadata']['participants'].index(me.puuid)
+            index = game['metadata']['participants'].index(self.puuid)
             if game['info']['participants'][index]['win']:
                 wins += 1
             else:
@@ -114,6 +115,10 @@ class Summoner:
     def get_time_played(self):
         games = self.repo.list_games_of_summoner()
         return reduce(lambda acc, game: acc + game['info']['gameDuration'], games, 0)
+
+    def get_longest_game(self):
+        games = self.repo.list_games_of_summoner()
+        return max(map(lambda game: game['info']['gameDuration'], games))
 
     def sort_by_champion(self):
         games = {}
